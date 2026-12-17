@@ -33,11 +33,17 @@ python3 subtak.py --list subs.txt --threads 30 --proxy http://127.0.0.1:8080 --o
 
 ## Verdicts
 
-|Verdict     |Meaning                                                              |
-|------------|---------------------------------------------------------------------|
-|`VULNERABLE`|CNAME match + HTTP fingerprint confirmed — verified claimable service|
-|`POTENTIAL` |Dangling CNAME (NXDOMAIN) or unverified service match                |
-|`SAFE`      |No indicators found                                                  |
+|Verdict     |Meaning                                                                                                      |
+|------------|-------------------------------------------------------------------------------------------------------------|
+|`VULNERABLE`|Configured provider fingerprint matched over HTTP; high-confidence candidate requiring manual confirmation |
+|`POTENTIAL` |Dangling CNAME (NXDOMAIN) or an unverified service match                                                     |
+|`SAFE`      |No supported indicators found; not a guarantee that the hostname is secure                                  |
+
+## Verdict limitations
+
+`VULNERABLE` is the scanner's strongest configured fingerprint verdict, not proof that a hostname is currently claimable. Provider fingerprints can become stale, shared error pages can produce false positives, and service-specific prerequisites may apply. Confirm the provider's current claimability conditions using a domain you control or a documented, non-invasive check. Never register or configure a third-party hostname to test a suspected takeover.
+
+The HTTP probe currently disables TLS certificate verification (`verify=False`). Treat HTTPS observations as content signals only; certificate identity is not validated by this scanner. Do not rely on it to establish endpoint authenticity on an untrusted network.
 
 ## Fingerprint Coverage
 
