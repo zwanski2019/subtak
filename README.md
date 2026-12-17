@@ -58,3 +58,21 @@ subfinder -d target.com -silent | python3 subtak.py --list /dev/stdin
 ## Author
 
 [zwanski](https://zwanski.bio) — Zwanski Tech / Tinosoft Informatique
+
+## Responsible use
+
+Run discovery and verification only for domains you own or are explicitly authorized to assess. A dangling CNAME or matching provider fingerprint is not permission to claim a hostname. Do not register a third-party service, upload content, or otherwise attempt to take over a domain as part of verification. Report suspected dangling records privately to the asset owner or through the authorized program.
+
+## Interpreting findings
+
+Treat POTENTIAL as a lead requiring manual verification. Provider error pages and DNS answers can change; fingerprints can be stale or shared by non-vulnerable configurations. A SAFE result means this scanner found no supported indicator, not that the hostname is secure.
+
+## Contributing
+
+Bug reports and pull requests are welcome. Include the provider, sanitized DNS/CNAME evidence, the observed HTTP response, reproduction steps using an authorized test domain, and the expected versus actual verdict. Do not include customer data, credentials, or unredacted private targets.
+
+## Project discovery
+
+**Suggested GitHub topics:** subdomain-takeover, dns, reconnaissance, bug-bounty, security-tools, python
+
+For bug reports and feature requests, open a GitHub issue with a minimal reproduction and sanitized evidence. Contributions should include tests or a clear validation procedure. Please read the license before reusing or redistributing this project.
