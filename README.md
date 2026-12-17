@@ -33,11 +33,19 @@ python3 subtak.py --list subs.txt --threads 30 --proxy http://127.0.0.1:8080 --o
 
 ## Verdicts
 
-|Verdict     |Meaning                                                              |
-|------------|---------------------------------------------------------------------|
-|`VULNERABLE`|CNAME match + HTTP fingerprint confirmed — verified claimable service|
-|`POTENTIAL` |Dangling CNAME (NXDOMAIN) or unverified service match                |
-|`SAFE`      |No indicators found                                                  |
+|Verdict     |Meaning                                                                                                                   |
+|------------|--------------------------------------------------------------------------------------------------------------------------|
+|`VULNERABLE`|Configured provider HTTP fingerprint matched. Reported confidence varies by provider (including MEDIUM); not proof of claimability. |
+|`POTENTIAL` |Dangling CNAME (NXDOMAIN) or an unverified service match.                                                                 |
+|`SAFE`      |No positive fingerprint verdict was produced. A service may still match, or DNS/HTTP checks may be incomplete.           |
+
+## Verdict limitations
+
+`VULNERABLE` is a verdict label, not a confidence level and not proof that a hostname is currently claimable. The separate `confidence` field comes from the provider fingerprint definition and may be `HIGH` or `MEDIUM` (for example, Tumblr and WordPress.com are configured as `MEDIUM`). Provider fingerprints can become stale, shared error pages can produce false positives, and service-specific prerequisites may apply. Confirm the provider's current claimability conditions using a domain you control or a documented, non-invasive check. Never register or configure a third-party hostname to test a suspected takeover.
+
+`SAFE` means only that this scan did not produce a positive fingerprint verdict. The scanner initializes the verdict to `SAFE` and can return it when DNS resolution times out, when no CNAME fingerprint matches, or when an HTTP request fails to confirm a matched service. A supported service may therefore appear in `matched_service` while the verdict remains `SAFE`, and DNS/HTTP checks may be incomplete. Inspect `dns_status`, `matched_service`, `fingerprint_hit`, and the HTTP status alongside the verdict; a `SAFE` label is not evidence that no supported indicator exists.
+
+The HTTP probe currently disables TLS certificate verification (`verify=False`). Treat HTTPS observations as content signals only; certificate identity is not validated by this scanner. Do not rely on it to establish endpoint authenticity on an untrusted network.
 
 ## Fingerprint Coverage
 
