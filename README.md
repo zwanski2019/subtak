@@ -4,7 +4,6 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](pyproject.toml)
-[![CI](https://github.com/zwanski2019/subtak/actions/workflows/ci.yml/badge.svg)](https://github.com/zwanski2019/subtak/actions/workflows/ci.yml)
 [![Last commit](https://img.shields.io/github/last-commit/zwanski2019/subtak)](https://github.com/zwanski2019/subtak/commits/main)
 [![GitHub stars](https://img.shields.io/github/stars/zwanski2019/subtak?style=social)](https://github.com/zwanski2019/subtak/stargazers)
 
